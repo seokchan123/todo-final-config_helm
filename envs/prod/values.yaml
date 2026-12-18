@@ -1,15 +1,29 @@
-# prod (네임스페이스 todo-app-claude-agent-prod) — 차트 기본값(charts/todo-app/values.yaml)과의 차이만 적는다
+# prod 환경 (namespace: todo-20233609-prod)
+studentId: "20233609"
 environment: prod
 
-cleanup:
-  removeEnvs: "dev stg"        # prod Sync 성공(Healthy) 후 dev · stg 앱 삭제 (살아 있는 것만)
+replicaCount: 1
 
 image:
-  tag: "8c4095e3f08b7ebb0e39ab75675a0740bc0c0a42" # 승격 PR 이 커밋 SHA 로 교체 (이 한 줄만 바뀜)
+  repository: asia-northeast3-docker.pkg.dev/my-project-51059forgcp/seokchanlee-repo/todo-gemini-agent-final
+  tag: "final-20233609@sha256:eb70cc0a4dbee4ca2627bef202a3f8e40da780828901e84f9e13e0986bf19b6b"
 
 service:
-  type: LoadBalancer           # 외부 IP (HTTP 80)
+  type: LoadBalancer
+  port: 80
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
 
 resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
   limits:
     memory: 512Mi
+
+cleanup:
+  removeEnvs: ""

@@ -1,0 +1,29 @@
+# prod 환경 (namespace: todo-20233609-prod)
+studentId: "20233609"
+environment: prod
+
+replicaCount: 1
+
+image:
+  repository: asia-northeast3-docker.pkg.dev/my-project-51059forgcp/seokchanlee-repo/todo-gemini-agent-final
+  tag: "final-20233609@sha256:eb70cc0a4dbee4ca2627bef202a3f8e40da780828901e84f9e13e0986bf19b6b"
+
+service:
+  type: LoadBalancer
+  port: 80
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 50
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
+cleanup:
+  removeEnvs: ""

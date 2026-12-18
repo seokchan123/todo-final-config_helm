@@ -6,16 +6,20 @@ metadata:
   labels:
     {{- include "todo-app.labels" . | nindent 4 }}
 spec:
+  {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
+  {{- end }}
   strategy:
-    type: Recreate                 # SQLite 파일을 두 파드가 동시에 쓰지 않도록
+    type: Recreate
   selector:
     matchLabels:
       {{- include "todo-app.selectorLabels" . | nindent 6 }}
   template:
     metadata:
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
       labels:
-        {{- include "todo-app.selectorLabels" . | nindent 8 }}
+        {{- include "todo-app.labels" . | nindent 8 }}
     spec:
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
@@ -26,11 +30,9 @@ spec:
           ports:
             - name: http
               containerPort: {{ .Values.containerPort }}
-          env:
-            {{- range $name, $value := .Values.env }}
-            - name: {{ $name }}
-              value: {{ $value | toString | quote }}
-            {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "todo-app.fullname" . }}-config
           readinessProbe:
             httpGet:
               path: {{ .Values.probe.path }}
@@ -53,6 +55,6 @@ spec:
               mountPath: /tmp
       volumes:
         - name: data
-          emptyDir: {}              # 학습용: 파드 재시작 시 데이터 유실
+          emptyDir: {}
         - name: tmp
           emptyDir: {}

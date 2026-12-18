@@ -1,8 +1,19 @@
-# stg (네임스페이스 todo-app-claude-agent-stg) — 차트 기본값(charts/todo-app/values.yaml)과의 차이만 적는다
+# stg 환경 (namespace: todo-20233609-stg)
+studentId: "20233609"
 environment: stg
 
-cleanup:
-  removeEnvs: "dev"            # stg Sync 성공(Healthy) 후 dev 앱 삭제
+replicaCount: 1
 
 image:
-  tag: "8c4095e3f08b7ebb0e39ab75675a0740bc0c0a42" # 승격 PR 이 커밋 SHA 로 교체 (이 한 줄만 바뀜)
+  repository: asia-northeast3-docker.pkg.dev/my-project-51059forgcp/seokchanlee-repo/todo-gemini-agent-final
+  tag: "final-20233609@sha256:eb70cc0a4dbee4ca2627bef202a3f8e40da780828901e84f9e13e0986bf19b6b"
+
+service:
+  type: ClusterIP
+  port: 80
+
+autoscaling:
+  enabled: false
+
+cleanup:
+  removeEnvs: ""
