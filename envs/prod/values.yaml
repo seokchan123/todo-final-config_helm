@@ -1,4 +1,4 @@
-# prod ?˜ê²½ (namespace: todo-20233609-prod)
+# prod environment (namespace: todo-20233609-prod)
 studentId: "20233609"
 environment: prod
 
@@ -24,6 +24,5 @@ resources:
     memory: 128Mi
   limits:
     memory: 512Mi
-
 cleanup:
   removeEnvs: ""
